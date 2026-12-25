@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Menu, X } from 'lucide-react';
-import { BAWSALA_LOGO_URL, BAWSALA_URL } from '@/lib/constants';
+import { Menu, X } from 'lucide-react';
 
 type TabKey = 'home' | 'exams' | 'instructions';
 
@@ -27,41 +26,28 @@ export default function Header({ active, onNavigate }: HeaderProps) {
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between gap-4">
-          <a
-            href={BAWSALA_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="flex items-center gap-3 shrink-0"
-            title="جامعة مؤتة - Mutah University × بوصلة"
+          <button
+            type="button"
+            onClick={() => go('home')}
+            className="flex items-center gap-3 shrink-0 text-right"
+            title="جامعة مؤتة - Mutah University"
           >
             <span className="flex items-center gap-2 rounded-xl border border-line bg-maroon-50 px-3 py-1.5">
               <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-maroon font-cairo text-sm font-extrabold text-gold">
                 م
               </span>
-              <span className="hidden sm:block text-right leading-tight">
+              <span className="hidden sm:block leading-tight">
                 <span className="block text-[13px] font-bold text-ink">جامعة مؤتة</span>
                 <span className="block text-[10px] font-semibold text-muted">Mutah University</span>
               </span>
             </span>
-            <span className="hidden h-8 w-px bg-line sm:block" />
-            <span className="flex items-center gap-2">
-              <img
-                src={BAWSALA_LOGO_URL}
-                alt="بوصلة"
-                className="h-9 w-auto object-contain"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                  e.currentTarget.nextElementSibling?.classList.remove('hidden');
-                }}
-              />
-              <span className="hidden text-xl font-extrabold text-maroon font-cairo">بوصلة</span>
-            </span>
-          </a>
+          </button>
 
           <nav className="hidden lg:flex items-center gap-2">
             {navItems.map((item) => (
               <button
                 key={item.key}
+                type="button"
                 onClick={() => go(item.key)}
                 className={`rounded-full px-4 py-2 text-sm font-bold transition-colors duration-200 ${
                   active === item.key
@@ -72,15 +58,6 @@ export default function Header({ active, onNavigate }: HeaderProps) {
                 {item.label}
               </button>
             ))}
-            <a
-              href={BAWSALA_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1 rounded-full px-4 py-2 text-sm font-bold text-ink transition-colors duration-200 hover:bg-maroon-50 hover:text-maroon"
-            >
-              موقع بوصلة
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
           </nav>
 
           <div className="hidden xl:block">
@@ -91,6 +68,7 @@ export default function Header({ active, onNavigate }: HeaderProps) {
           </div>
 
           <button
+            type="button"
             onClick={() => setMenuOpen((v) => !v)}
             className="lg:hidden flex h-10 w-10 items-center justify-center rounded-xl border border-line text-maroon"
             aria-label="القائمة"
@@ -106,6 +84,7 @@ export default function Header({ active, onNavigate }: HeaderProps) {
             {navItems.map((item) => (
               <button
                 key={item.key}
+                type="button"
                 onClick={() => go(item.key)}
                 className={`rounded-full px-4 py-2.5 text-right text-sm font-bold transition-colors ${
                   active === item.key ? 'bg-maroon text-white' : 'text-ink hover:bg-maroon-50'
@@ -114,15 +93,6 @@ export default function Header({ active, onNavigate }: HeaderProps) {
                 {item.label}
               </button>
             ))}
-            <a
-              href={BAWSALA_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center justify-center gap-1 rounded-full px-4 py-2.5 text-sm font-bold text-maroon hover:bg-maroon-50"
-            >
-              موقع بوصلة
-              <ExternalLink className="h-4 w-4" />
-            </a>
           </nav>
         </div>
       )}
